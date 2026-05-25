@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ExternalLink, TrendingUp, Users, MessageSquare, Megaphone, BarChart3 } from "lucide-react";
 
 const categoryIcons: Record<string, React.ReactNode> = {
@@ -369,6 +370,143 @@ export default function WorkSection() {
           ))}
         </div>
 
+        {/* Screenshot Proof Gallery */}
+        <div style={{ marginTop: "4rem" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.75rem",
+              marginBottom: "1.75rem",
+            }}
+          >
+            <div
+              style={{
+                width: "32px",
+                height: "2px",
+                background: "linear-gradient(90deg, #7C3AED, #A78BFA)",
+                borderRadius: "2px",
+              }}
+            />
+            <span
+              style={{
+                fontSize: "0.72rem",
+                fontWeight: 700,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "var(--accent-purple-light)",
+              }}
+            >
+              Screenshot Evidence
+            </span>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: "1.25rem",
+            }}
+            className="proof-grid"
+          >
+            {[
+              {
+                src: "/proof-shiba-collab.jpg",
+                label: "$SHIBA on SOL",
+                role: "Collab Manager",
+                desc: "Listed as Collab Manager for the Official Shiba Inu on Solana Telegram community.",
+              },
+              {
+                src: "/proof-dogeious-tx.jpg",
+                label: "Dogeious Token",
+                role: "Community Coordination",
+                desc: "On-chain Solana transaction proof during active token community coordination campaign.",
+              },
+              {
+                src: "/proof-eternix-admin.jpg",
+                label: "Eternix Community",
+                role: "Admin",
+                desc: "Serving as Admin for Eternix — a next-generation decentralized infrastructure project.",
+              },
+            ].map((proof) => (
+              <div
+                key={proof.label}
+                style={{
+                  background: "var(--bg-card)",
+                  border: "1px solid rgba(124,58,237,0.12)",
+                  borderRadius: "14px",
+                  overflow: "hidden",
+                  position: "relative",
+                }}
+                className="card-hover"
+              >
+                {/* Image */}
+                <div
+                  style={{
+                    position: "relative",
+                    width: "100%",
+                    aspectRatio: "9/14",
+                    overflow: "hidden",
+                    background: "#0d0d1a",
+                  }}
+                  className="proof-img-wrap"
+                >
+                  <Image
+                    src={proof.src}
+                    alt={proof.label}
+                    fill
+                    style={{ objectFit: "cover", objectPosition: "top" }}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                  {/* Role pill overlay */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: "0.75rem",
+                      left: "0.75rem",
+                      background: "rgba(124,58,237,0.85)",
+                      backdropFilter: "blur(6px)",
+                      borderRadius: "6px",
+                      padding: "0.25rem 0.65rem",
+                      fontSize: "0.65rem",
+                      fontWeight: 700,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      color: "#fff",
+                    }}
+                  >
+                    {proof.role}
+                  </div>
+                </div>
+
+                {/* Caption */}
+                <div style={{ padding: "1rem 1.1rem 1.2rem" }}>
+                  <h4
+                    style={{
+                      fontSize: "0.92rem",
+                      fontWeight: 700,
+                      color: "var(--text-primary)",
+                      marginBottom: "0.35rem",
+                      letterSpacing: "-0.01em",
+                    }}
+                  >
+                    {proof.label}
+                  </h4>
+                  <p
+                    style={{
+                      fontSize: "0.78rem",
+                      color: "var(--text-muted)",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {proof.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Bottom CTA */}
         <div style={{ textAlign: "center", marginTop: "3.5rem" }}>
           <p style={{ color: "var(--text-muted)", fontSize: "0.875rem", marginBottom: "1rem" }}>
@@ -391,6 +529,17 @@ export default function WorkSection() {
           }
           .work-desc {
             text-align: left !important;
+          }
+          .proof-grid {
+            grid-template-columns: 1fr !important;
+          }
+          .proof-img-wrap {
+            aspect-ratio: 4/3 !important;
+          }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+          .proof-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
           }
         }
       `}</style>
